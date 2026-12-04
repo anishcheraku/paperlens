@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperLens – SciFact search</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="search.js"></script>
+  <script defer src="data/papers.js"></script>
+  <script defer src="data/queries.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="#search" class="title">PaperLens</a>
+    <nav aria-label="Main">
+      <a href="#search" data-page="search">Search</a>
+      <a href="#saved" data-page="saved">Saved (<span id="count">0</span>)</a>
+      <a href="#benchmark" data-page="benchmark">Benchmark</a>
+      <button id="about">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="loading" role="status">Indexing papers…</p>
+    <noscript>Enable JavaScript and reopen index.html to search the collection.</noscript>
+    <section id="search" hidden>
+      <form id="searchForm" role="search">
+        <h1><label for="query">Search <span id="size"></span> SciFact papers</label></h1>
+        <div class="search-row">
+          <input id="query" type="text" placeholder="Keywords in the title or abstract" value="sleep circadian rhythm" maxlength="500" autocomplete="off">
+          <button type="submit" class="submit">Search</button>
+          <button id="clear" type="button">Clear</button>
+        </div>
+        <div class="examples">
+          Examples
+          <button type="button">sleep circadian rhythm</button>
+          <button type="button">aerobic fitness memory</button>
+          <button type="button">peer review</button>
+        </div>
+      </form>
+
+      <aside>
+        <h2>Search settings</h2>
+        <fieldset>
+          <legend>Ranking method</legend>
+          <label><input type="radio" name="model" value="bm25" checked> BM25</label>
+          <label><input type="radio" name="model" value="tfidf"> TF-IDF</label>
+        </fieldset>
+        <label><input type="checkbox" id="all"> Match all terms</label>
+
+        <div class="terms">
+          <h2>Document frequency</h2>
+          <p>Papers containing each word in the full collection</p>
+          <div id="frequencies"></div>
+        </div>
+      </aside>
+
+      <div class="results">
+        <div class="row">
+          <h2 id="resultHeading" role="status"></h2>
+          <span id="range"></span>
+        </div>
+        <div id="list"></div>
+        <div id="pages"></div>
+      </div>
+    </section>
+
+    <section id="saved" hidden>
+      <div class="row">
+        <h1>Saved papers</h1>
+        <button id="export" class="submit">Export CSV</button>
+      </div>
+      <p id="saveNote"></p>
+      <div id="savedList"></div>
+    </section>
+
+    <section id="benchmark" hidden>
+      <div class="row">
+        <h1>Ranking benchmark</h1>
+        <button id="run" class="submit">Run again</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="metrics"></div>
+      <div class="row tablehead">
+        <h2>Rank of the first relevant paper</h2>
+        <select id="filter" aria-label="Filter test queries">
+          <option value="all">All queries</option>
+          <option value="bm25">BM25 ranked higher</option>
+          <option value="tfidf">TF-IDF ranked higher</option>
+          <option value="miss">Both missed the top 10</option>
+        </select>
+      </div>
+      <p>Click a query to see its results. A dash means the method found no labeled paper.</p>
+      <table aria-label="First relevant rank for each test query">
+        <thead><tr><th scope="col">Test query</th><th scope="col">BM25</th><th scope="col">TF-IDF</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="testPages"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Anish Cheraku · CS 410 final project</span>
+    <span>Data from <a href="https://github.com/allenai/scifact">SciFact</a> via <a href="https://github.com/beir-cellar/beir">BEIR</a></span>
+  </footer>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <div class="row dialoghead">
+      <span id="dialogLabel"></span>
+      <button id="dismiss">Close</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

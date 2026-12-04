@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+results.json
+scifact.zip
+
+# Keep presentation files and recordings out of the source repository.
+Tutorial/
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.mkv
+*.avi
+*.pptx
+*.srt
